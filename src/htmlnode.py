@@ -1,3 +1,4 @@
+# This is will be the master node that contains a ParentNode for each block of text that make up the entire HTML text
 class HTMLNode:
     def __init__(
         self,
@@ -28,6 +29,8 @@ class HTMLNode:
             return attributes
 
 
+# This is a child node that will be a part of a ParentNode where each
+# LeafNode is a section of inline html text inside a block of text that makes up the ParentNode
 class LeafNode(HTMLNode):
     def __init__(
         self, tag: str | None, value: str, props: dict[str, str] | None = None
@@ -45,6 +48,7 @@ class LeafNode(HTMLNode):
         return f"LeafNode({self.tag}, {self.value}, {self.props})"
 
 
+# This will contain the LeafNodes as it's children and represents a block of html text
 class ParentNode(HTMLNode):
     def __init__(
         self,
